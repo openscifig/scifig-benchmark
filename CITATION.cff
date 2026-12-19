@@ -5,6 +5,7 @@ title: "OpenSciFig Benchmark v1.0: Scientific Figure Accuracy, Editing, Flowchar
 version: 1.0.0
 date-released: 2026-12-19
 license: CC-BY-4.0
+doi: "10.5281/zenodo.25404782"
 repository-code: "https://github.com/openscifig/scifig-benchmark"
 url: "https://scidrawai.com/benchmark"
 authors:

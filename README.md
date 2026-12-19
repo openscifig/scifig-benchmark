@@ -25,6 +25,8 @@ configs:
 
 # OpenSciFig Benchmark v1.0
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25404782.svg)](https://doi.org/10.5281/zenodo.25404782)
+
 Structured open test cases and unedited output artifacts exported directly from the public [SciDraw AI Benchmark](https://scidrawai.com/benchmark) (maintained under **OpenSciFig**, backed by SciDraw AI at `scidrawai.com`).
 
 > **Vendor disclosure:** We test our own product, SciDraw AI (`scidrawai.com`). Treat these as a vendor's published test results with raw unedited outputs (including failures and partial verdicts), not an independent third-party review. Scoring was performed by our team with Claude's assistance and has not yet undergone blind external expert review.
@@ -75,6 +77,10 @@ print(cases[0]["case_id"], cases[0]["verdict_counts"])
 ## Links
 
 - Public benchmark pages: https://scidrawai.com/benchmark
+- Zenodo archive (DOI): https://doi.org/10.5281/zenodo.25404782
+- Hugging Face Dataset: https://huggingface.co/datasets/openscifig/scifig-benchmark
+- FigLint CLI (PyPI): https://pypi.org/project/figlint/
+- FigLint Static Space: https://huggingface.co/spaces/openscifig/figlint
 - Free MCP server & REST docs: https://scidrawai.com/mcp
 - Public changelog: https://scidrawai.com/changelog
 - OpenSciFig on GitHub: https://github.com/openscifig
@@ -92,6 +98,7 @@ Note: SciDraw AI (`scidrawai.com`) is not affiliated with `sci-draw.com`, `scidr
   version      = {1.0.0},
   publisher    = {OpenSciFig},
   license      = {CC-BY-4.0},
+  doi          = {10.5281/zenodo.25404782},
   url          = {https://github.com/openscifig/scifig-benchmark},
   note         = {Exported from https://scidrawai.com/benchmark (vendor-published evaluation of SciDraw AI)}
 }
