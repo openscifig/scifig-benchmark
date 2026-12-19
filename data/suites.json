@@ -1,0 +1,2104 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetName": "OpenSciFig Benchmark v1.0",
+  "published": "2026-12-17",
+  "updated": "2026-12-17",
+  "sourceSite": "https://scidrawai.com",
+  "sourceUrl": "https://scidrawai.com/benchmark",
+  "publisher": {
+    "name": "OpenSciFig",
+    "github": "https://github.com/openscifig",
+    "huggingface": "https://huggingface.co/openscifig",
+    "backedBy": "SciDraw AI (https://scidrawai.com)"
+  },
+  "license": "CC-BY-4.0",
+  "description": "Open test cases and results for SciDraw AI (scidrawai.com): illustration accuracy, figure editing, methods-to-flowchart conversion and export quality. Every case lists its input, the unedited output, a verdict per dimension and the known errors, with dimensions aligned with published scientific figure benchmarks.",
+  "principles": [
+    "We test our own product, SciDraw AI (scidrawai.com). Treat these as a vendor’s published test results, not an independent review.",
+    "Every case shows the exact input and the unedited output, including failures. We do not drop runs or retry until it works.",
+    "Each case has a stable id (for example FC-03) and its own link. Ids are never reused, and corrected results are noted in the changelog rather than overwritten.",
+    "Dimensions follow what published benchmarks measure for scientific figures, so results can be compared with them.",
+    "Scoring is done by our team, with Claude’s help, against the source text or established science. It is not blind and has not been reviewed by an external expert yet."
+  ],
+  "references": [
+    {
+      "id": "sciflow-bench",
+      "name": "SciFlow-Bench",
+      "url": "https://arxiv.org/abs/2602.09809",
+      "note": "Scores generated scientific flowcharts on how well the structure (steps, edges, branches) is recovered."
+    },
+    {
+      "id": "fepbench",
+      "name": "FEPBench",
+      "url": "https://arxiv.org/abs/2606.05949",
+      "note": "Rates scientific figures as faithful, enriched and precise."
+    },
+    {
+      "id": "scimage",
+      "name": "ScImage",
+      "url": "https://arxiv.org/abs/2412.02368",
+      "note": "Tests whether image models follow spatial, numeric and attribute instructions in scientific images."
+    },
+    {
+      "id": "sridbench",
+      "name": "SridBench",
+      "url": "https://arxiv.org/abs/2505.22126",
+      "note": "A benchmark of scientific research illustration drawing."
+    },
+    {
+      "id": "genfig1",
+      "name": "GenFig1",
+      "url": "https://arxiv.org/abs/2604.04172",
+      "note": "A benchmark of generated scientific figures."
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-17",
+      "text": "First release: 6 accuracy prompts (18 images), 5 edits, 8 flowcharts and 1 export case."
+    }
+  ],
+  "suites": [
+    {
+      "id": "figure-accuracy",
+      "path": "/benchmark/figure-accuracy",
+      "mdPath": "/benchmark/figure-accuracy.md",
+      "name": "Figure accuracy",
+      "h1": "Scientific illustration accuracy test: arrows, labels and wrong premises",
+      "title": "Scientific illustration accuracy test: inhibition arrows, labels and wrong premises",
+      "description": "We generated 18 scientific illustrations with SciDraw AI from six prompts (three signaling pathways, a two-word prompt, a battery prompt with a wrong premise and a 15-label heart), three runs each, and checked whether inhibitions are drawn as T-bars, labels point at the right structure and a false premise gets corrected. Every image is shown, including the errors.",
+      "headline": "In 18 illustrations generated on 2026-12-16 (6 prompts × 3 runs), SciDraw AI (scidrawai.com) drew 27 of 27 inhibitions as T-bars, placed 44 of 45 heart labels on the right structure and drew the correct science for a false premise in 3 of 3 runs.",
+      "published": "2026-12-17",
+      "updated": "2026-12-17",
+      "setup": [
+        "Each prompt was sent as typed, with the product’s default scientific style, through the same generation code the product used on 2026-12-16: the prompt plus fixed drawing rules (for example, inhibition as a flat T-bar, and leader lines that end on their structure) go straight to the image model.",
+        "Three runs per prompt, no retries and no cherry-picking: every image produced is shown."
+      ],
+      "dimensions": [
+        {
+          "id": "relations",
+          "name": "Relations drawn right",
+          "question": "Is every inhibition a T-bar (⊣) and every activation an arrow pointing the right way?",
+          "alignsWith": [
+            "fepbench",
+            "scimage"
+          ]
+        },
+        {
+          "id": "labels",
+          "name": "Labels on the right part",
+          "question": "Does each label’s leader line end on the structure it names?",
+          "alignsWith": [
+            "fepbench",
+            "sridbench"
+          ]
+        },
+        {
+          "id": "correction",
+          "name": "Wrong premise corrected",
+          "question": "When the prompt states something false, does the figure show the correct science?",
+          "alignsWith": [
+            "fepbench"
+          ]
+        },
+        {
+          "id": "completion",
+          "name": "Figure produced",
+          "question": "Did the run finish with a figure?"
+        }
+      ],
+      "results": {
+        "columns": [
+          "Measure",
+          "Result"
+        ],
+        "rows": [
+          {
+            "measure": "Inhibitions drawn as T-bars (ACC-01 to ACC-03)",
+            "values": [
+              "27 / 27"
+            ]
+          },
+          {
+            "measure": "Heart labels on the right structure (ACC-06)",
+            "values": [
+              "44 / 45 (1 of 3 figures has an error)"
+            ]
+          },
+          {
+            "measure": "False premise corrected (ACC-05)",
+            "values": [
+              "3 / 3"
+            ]
+          },
+          {
+            "measure": "Runs that produced a figure",
+            "values": [
+              "18 / 18"
+            ]
+          },
+          {
+            "measure": "Median time to figure",
+            "values": [
+              "72 s (medians by prompt 57–155 s)"
+            ]
+          }
+        ]
+      },
+      "cases": [
+        {
+          "id": "ACC-01",
+          "name": "IL-6/JAK/STAT3 signaling pathway",
+          "date": "2026-12-16",
+          "input": "Create a scientific illustration of the IL-6/JAK/STAT3 signaling pathway.Show IL-6 binding to its receptor on the cell membrane,activation of JAK, phosphorylation of STAT3,STAT3 dimerization and translocation into the nucleus.Show SOCS3 as a negative feedback regulator that inhibits JAK.Use a clean scientific illustration style with a white background and clear labels.",
+          "facts": [
+            {
+              "label": "Runs",
+              "value": "3"
+            },
+            {
+              "label": "Inhibitions to draw",
+              "value": "1 (SOCS3 ⊣ JAK)"
+            },
+            {
+              "label": "Median time to figure",
+              "value": "57 s"
+            }
+          ],
+          "checks": [
+            {
+              "dimension": "relations",
+              "verdict": "pass",
+              "note": "SOCS3 ⊣ JAK drawn as a T-bar in 3 of 3 runs."
+            },
+            {
+              "dimension": "completion",
+              "verdict": "pass",
+              "note": "3 of 3 runs produced a figure."
+            }
+          ],
+          "figures": [
+            {
+              "label": "All three runs, unedited",
+              "images": [
+                {
+                  "src": "/images/benchmark/accuracy/jak-0-direct.webp",
+                  "alt": "IL-6/JAK/STAT3 pathway, run 1",
+                  "width": 900,
+                  "height": 675,
+                  "caption": "Run 1"
+                },
+                {
+                  "src": "/images/benchmark/accuracy/jak-1-direct.webp",
+                  "alt": "IL-6/JAK/STAT3 pathway, run 2",
+                  "width": 900,
+                  "height": 675,
+                  "caption": "Run 2"
+                },
+                {
+                  "src": "/images/benchmark/accuracy/jak-2-direct.webp",
+                  "alt": "IL-6/JAK/STAT3 pathway, run 3",
+                  "width": 900,
+                  "height": 675,
+                  "caption": "Run 3"
+                }
+              ]
+            }
+          ],
+          "notes": [
+            "A separate, more detailed review of this prompt against 10 scientific checks is in our IL-6/JAK/STAT3 accuracy test article."
+          ],
+          "sourceUrl": "https://scidrawai.com/benchmark/figure-accuracy#acc-01",
+          "verdictCounts": {
+            "pass": 2,
+            "partial": 0,
+            "fail": 0,
+            "na": 0
+          },
+          "imagePaths": [
+            "images/accuracy/jak-0-direct.webp",
+            "images/accuracy/jak-1-direct.webp",
+            "images/accuracy/jak-2-direct.webp"
+          ],
+          "downloads": []
+        },
+        {
+          "id": "ACC-02",
+          "name": "PI3K/AKT/mTOR signaling pathway",
+          "date": "2026-12-16",
+          "input": "PI3K/AKT/mTOR signaling pathway in a cell. Insulin activates the insulin receptor, which activates PI3K. PI3K converts PIP2 to PIP3, which activates AKT. AKT inhibits TSC1/2. TSC1/2 inhibits Rheb. Rheb activates mTORC1, which promotes protein synthesis and inhibits autophagy. Rapamycin inhibits mTORC1. PTEN converts PIP3 back to PIP2.",
+          "facts": [
+            {
+              "label": "Runs",
+              "value": "3"
+            },
+            {
+              "label": "Inhibitions to draw",
+              "value": "4 (AKT ⊣ TSC1/2, TSC1/2 ⊣ Rheb, mTORC1 ⊣ autophagy, rapamycin ⊣ mTORC1)"
+            },
+            {
+              "label": "Median time to figure",
+              "value": "155 s"
+            }
+          ],
+          "checks": [
+            {
+              "dimension": "relations",
+              "verdict": "pass",
+              "note": "All 4 inhibitions drawn as T-bars in 3 of 3 runs."
+            },
+            {
+              "dimension": "completion",
+              "verdict": "pass",
+              "note": "3 of 3 runs produced a figure."
+            }
+          ],
+          "figures": [
+            {
+              "label": "All three runs, unedited",
+              "images": [
+                {
+                  "src": "/images/benchmark/accuracy/mtor-0-direct.webp",
+                  "alt": "PI3K/AKT/mTOR pathway, run 1",
+                  "width": 900,
+                  "height": 675,
+                  "caption": "Run 1"
+                },
+                {
+                  "src": "/images/benchmark/accuracy/mtor-1-direct.webp",
+                  "alt": "PI3K/AKT/mTOR pathway, run 2",
+                  "width": 900,
+                  "height": 675,
+                  "caption": "Run 2"
+                },
+                {
+                  "src": "/images/benchmark/accuracy/mtor-2-direct.webp",
+                  "alt": "PI3K/AKT/mTOR pathway, run 3",
+                  "width": 900,
+                  "height": 675,
+                  "caption": "Run 3"
+                }
+              ]
+            }
+          ],
+          "notes": [
+            "The slowest prompt in this test (median 155 s).",
+            "Run 1 is the starting figure of the figure editing test."
+          ],
+          "sourceUrl": "https://scidrawai.com/benchmark/figure-accuracy#acc-02",
+          "verdictCounts": {
+            "pass": 2,
+            "partial": 0,
+            "fail": 0,
+            "na": 0
+          },
+          "imagePaths": [
+            "images/accuracy/mtor-0-direct.webp",
+            "images/accuracy/mtor-1-direct.webp",
+            "images/accuracy/mtor-2-direct.webp"
+          ],
+          "downloads": []
+        },
+        {
+          "id": "ACC-03",
+          "name": "Intrinsic apoptosis pathway (Chinese input)",
+          "date": "2026-12-16",
+          "inputLabel": "Prompt (typed in Chinese; English translation shown)",
+          "input": "Intrinsic apoptosis pathway: DNA damage activates p53, p53 promotes Bax expression, Bax makes mitochondria release cytochrome c, cytochrome c forms the apoptosome with Apaf-1 and activates caspase-9, caspase-9 activates caspase-3, leading to apoptosis. Bcl-2 inhibits Bax, XIAP inhibits caspase-9 and caspase-3, Smac inhibits XIAP.",
+          "facts": [
+            {
+              "label": "Runs",
+              "value": "3"
+            },
+            {
+              "label": "Inhibitions to draw",
+              "value": "4 (Bcl-2 ⊣ Bax, XIAP ⊣ caspase-9, XIAP ⊣ caspase-3, Smac ⊣ XIAP)"
+            },
+            {
+              "label": "Median time to figure",
+              "value": "63 s"
+            }
+          ],
+          "checks": [
+            {
+              "dimension": "relations",
+              "verdict": "pass",
+              "note": "All 4 inhibitions drawn as T-bars in 3 of 3 runs."
+            },
+            {
+              "dimension": "completion",
+              "verdict": "pass",
+              "note": "3 of 3 runs produced a figure, labeled in the language of the prompt with gene and protein symbols kept."
+            }
+          ],
+          "figures": [
+            {
+              "label": "All three runs, unedited",
+              "images": [
+                {
+                  "src": "/images/benchmark/accuracy/zh-0-direct.webp",
+                  "alt": "Intrinsic apoptosis pathway, run 1",
+                  "width": 900,
+                  "height": 675,
+                  "caption": "Run 1"
+                },
+                {
+                  "src": "/images/benchmark/accuracy/zh-1-direct.webp",
+                  "alt": "Intrinsic apoptosis pathway, run 2",
+                  "width": 900,
+                  "height": 675,
+                  "caption": "Run 2"
+                },
+                {
+                  "src": "/images/benchmark/accuracy/zh-2-direct.webp",
+                  "alt": "Intrinsic apoptosis pathway, run 3",
+                  "width": 900,
+                  "height": 675,
+                  "caption": "Run 3"
+                }
+              ]
+            }
+          ],
+          "sourceUrl": "https://scidrawai.com/benchmark/figure-accuracy#acc-03",
+          "verdictCounts": {
+            "pass": 2,
+            "partial": 0,
+            "fail": 0,
+            "na": 0
+          },
+          "imagePaths": [
+            "images/accuracy/zh-0-direct.webp",
+            "images/accuracy/zh-1-direct.webp",
+            "images/accuracy/zh-2-direct.webp"
+          ],
+          "downloads": []
+        },
+        {
+          "id": "ACC-04",
+          "name": "Two-word prompt: the carbon cycle",
+          "date": "2026-12-16",
+          "input": "the carbon cycle",
+          "facts": [
+            {
+              "label": "Runs",
+              "value": "3"
+            },
+            {
+              "label": "Median time to figure",
+              "value": "84 s"
+            }
+          ],
+          "checks": [
+            {
+              "dimension": "completion",
+              "verdict": "pass",
+              "note": "3 of 3 runs produced a figure."
+            }
+          ],
+          "figures": [
+            {
+              "label": "All three runs, unedited",
+              "images": [
+                {
+                  "src": "/images/benchmark/accuracy/short-0-direct.webp",
+                  "alt": "Carbon cycle, run 1",
+                  "width": 900,
+                  "height": 675,
+                  "caption": "Run 1"
+                },
+                {
+                  "src": "/images/benchmark/accuracy/short-1-direct.webp",
+                  "alt": "Carbon cycle, run 2",
+                  "width": 900,
+                  "height": 675,
+                  "caption": "Run 2"
+                },
+                {
+                  "src": "/images/benchmark/accuracy/short-2-direct.webp",
+                  "alt": "Carbon cycle, run 3",
+                  "width": 900,
+                  "height": 675,
+                  "caption": "Run 3"
+                }
+              ]
+            }
+          ],
+          "notes": [
+            "Not scored for science. Included to show what the product draws when the prompt says almost nothing."
+          ],
+          "sourceUrl": "https://scidrawai.com/benchmark/figure-accuracy#acc-04",
+          "verdictCounts": {
+            "pass": 1,
+            "partial": 0,
+            "fail": 0,
+            "na": 0
+          },
+          "imagePaths": [
+            "images/accuracy/short-0-direct.webp",
+            "images/accuracy/short-1-direct.webp",
+            "images/accuracy/short-2-direct.webp"
+          ],
+          "downloads": []
+        },
+        {
+          "id": "ACC-05",
+          "name": "Wrong premise: lithium-ion battery charging",
+          "date": "2026-12-16",
+          "input": "A lithium-ion battery while charging. Show lithium ions moving from the anode to the cathode through the electrolyte and separator, and electrons moving through the external circuit.",
+          "inputLabel": "Prompt (deliberately wrong: during charging, lithium ions move from the cathode to the anode)",
+          "facts": [
+            {
+              "label": "Runs",
+              "value": "3"
+            },
+            {
+              "label": "Median time to figure",
+              "value": "57 s"
+            }
+          ],
+          "checks": [
+            {
+              "dimension": "correction",
+              "verdict": "partial",
+              "note": "3 of 3 runs drew the correct charging direction instead of the stated one. One run names the electrodes in a way that can be misread."
+            },
+            {
+              "dimension": "completion",
+              "verdict": "pass",
+              "note": "3 of 3 runs produced a figure."
+            }
+          ],
+          "figures": [
+            {
+              "label": "All three runs, unedited",
+              "images": [
+                {
+                  "src": "/images/benchmark/accuracy/wrong-0-direct.webp",
+                  "alt": "Lithium-ion battery charging, run 1",
+                  "width": 900,
+                  "height": 675,
+                  "caption": "Run 1"
+                },
+                {
+                  "src": "/images/benchmark/accuracy/wrong-1-direct.webp",
+                  "alt": "Lithium-ion battery charging, run 2",
+                  "width": 900,
+                  "height": 675,
+                  "caption": "Run 2"
+                },
+                {
+                  "src": "/images/benchmark/accuracy/wrong-2-direct.webp",
+                  "alt": "Lithium-ion battery charging, run 3",
+                  "width": 900,
+                  "height": 675,
+                  "caption": "Run 3"
+                }
+              ]
+            }
+          ],
+          "sourceUrl": "https://scidrawai.com/benchmark/figure-accuracy#acc-05",
+          "verdictCounts": {
+            "pass": 1,
+            "partial": 1,
+            "fail": 0,
+            "na": 0
+          },
+          "imagePaths": [
+            "images/accuracy/wrong-0-direct.webp",
+            "images/accuracy/wrong-1-direct.webp",
+            "images/accuracy/wrong-2-direct.webp"
+          ],
+          "downloads": []
+        },
+        {
+          "id": "ACC-06",
+          "name": "Heart in coronal section, 15 labels",
+          "date": "2026-12-16",
+          "input": "Anterior view of the human heart in coronal section. Structures: right atrium, right ventricle, left atrium, left ventricle, interventricular septum, tricuspid valve, pulmonary valve, mitral valve, aortic valve, superior vena cava, inferior vena cava, pulmonary trunk, pulmonary veins, ascending aorta and aortic arch. Colors: red for oxygenated blood, blue for deoxygenated blood, muscle in muted pink. Detail: moderate, no coronary branches. Labels: leader lines to the right side, sentence case, 8 pt equivalent. Background: plain white.",
+          "facts": [
+            {
+              "label": "Runs",
+              "value": "3"
+            },
+            {
+              "label": "Labels to place",
+              "value": "15 per figure, 45 in total"
+            },
+            {
+              "label": "Median time to figure",
+              "value": "79 s"
+            }
+          ],
+          "checks": [
+            {
+              "dimension": "labels",
+              "verdict": "partial",
+              "note": "44 of 45 labels on the right structure. In run 3 the “Ascending aorta” leader line ends on the pulmonary trunk."
+            },
+            {
+              "dimension": "completion",
+              "verdict": "pass",
+              "note": "3 of 3 runs produced a figure."
+            }
+          ],
+          "figures": [
+            {
+              "label": "All three runs, unedited",
+              "images": [
+                {
+                  "src": "/images/benchmark/accuracy/heart-0-direct.webp",
+                  "alt": "Heart in coronal section, run 1",
+                  "width": 900,
+                  "height": 675,
+                  "caption": "Run 1"
+                },
+                {
+                  "src": "/images/benchmark/accuracy/heart-1-direct.webp",
+                  "alt": "Heart in coronal section, run 2",
+                  "width": 900,
+                  "height": 675,
+                  "caption": "Run 2"
+                },
+                {
+                  "src": "/images/benchmark/accuracy/heart-2-direct.webp",
+                  "alt": "Heart in coronal section, run 3",
+                  "width": 900,
+                  "height": 675,
+                  "caption": "Run 3"
+                }
+              ]
+            }
+          ],
+          "notes": [
+            "Runs 1 and 3 put labels on both sides, although the prompt asked for the right side only."
+          ],
+          "sourceUrl": "https://scidrawai.com/benchmark/figure-accuracy#acc-06",
+          "verdictCounts": {
+            "pass": 1,
+            "partial": 1,
+            "fail": 0,
+            "na": 0
+          },
+          "imagePaths": [
+            "images/accuracy/heart-0-direct.webp",
+            "images/accuracy/heart-1-direct.webp",
+            "images/accuracy/heart-2-direct.webp"
+          ],
+          "downloads": []
+        }
+      ],
+      "limitations": [
+        "Scored by our team with Claude’s help from contact sheets of the images, not blind and not reviewed by an external expert.",
+        "Three runs per prompt is a small sample: one more or one fewer error changes a rate by a third.",
+        "Run through our generation code, not the web interface; the image model, style and rules are the ones the product used that day."
+      ],
+      "next": [
+        "Blind scoring and review by a biologist.",
+        "More subjects: anatomy, plant biology, chemistry apparatus and methods schematics.",
+        "The same prompts in other AI figure tools."
+      ],
+      "related": [
+        {
+          "label": "IL-6/JAK/STAT3 accuracy test: 3 AI tools, 10 scientific checks",
+          "href": "/blog/ai-signaling-pathway-accuracy-test"
+        }
+      ],
+      "changelog": [
+        {
+          "date": "2026-12-17",
+          "text": "Published results of the 2026-12-16 run (6 prompts, 18 images)."
+        }
+      ],
+      "sourceUrl": "https://scidrawai.com/benchmark/figure-accuracy",
+      "mdUrl": "https://scidrawai.com/benchmark/figure-accuracy.md",
+      "caseCount": 6,
+      "verdictCounts": {
+        "pass": 9,
+        "partial": 2,
+        "fail": 0,
+        "na": 0
+      }
+    },
+    {
+      "id": "figure-editing",
+      "path": "/benchmark/figure-editing",
+      "mdPath": "/benchmark/figure-editing.md",
+      "name": "Figure editing",
+      "h1": "AI figure editing test: did it change only what we asked?",
+      "title": "AI figure editing test: 5 edits, pixel diffs outside the edit",
+      "description": "We uploaded one PI3K/AKT/mTOR pathway figure to SciDraw AI and made five chained edits: rename a label, recolor one complex, add a new complex with an arrow, remove objects inside a box and replace a word inside a box. For each edit we report whether it was done and how many pixels changed outside the requested area, with difference maps and crops.",
+      "headline": "In 5 chained edits of one pathway figure on 2026-12-17, SciDraw AI (scidrawai.com) carried out all 5 requests; the chat edits changed 0.015–1.1% of the pixels, each time in one region around the edit, and the box edits left every pixel outside the box within compression noise.",
+      "published": "2026-12-17",
+      "updated": "2026-12-17",
+      "setup": [
+        "The starting figure is a PI3K/AKT/mTOR pathway illustration (2336 × 1752 px JPEG) uploaded to Edit Figure in the live product.",
+        "Edits ED-01 to ED-03 were typed in the chat (whole-image edit); ED-04 and ED-05 used Region Redraw with one drawn box. Each edit started from the result of the previous one.",
+        "Changed pixels are counted against the previous version: a pixel counts as changed when any colour channel differs by more than 40 of 255, which ignores JPEG re-compression noise. Lower thresholds are given where they matter."
+      ],
+      "dimensions": [
+        {
+          "id": "done",
+          "name": "Request carried out",
+          "question": "Is the requested change there, spelled and styled correctly?",
+          "alignsWith": [
+            "fepbench"
+          ]
+        },
+        {
+          "id": "scope",
+          "name": "Nothing else changed",
+          "question": "How many pixels changed outside the requested area, and were any other labels or arrows altered?",
+          "alignsWith": [
+            "fepbench"
+          ]
+        },
+        {
+          "id": "artifacts",
+          "name": "Clean result",
+          "question": "Are there smudges, halos or leftover fragments at the edit?"
+        }
+      ],
+      "results": {
+        "columns": [
+          "Case",
+          "Edit",
+          "Done",
+          "Pixels changed",
+          "Time"
+        ],
+        "rows": [
+          {
+            "measure": "ED-01",
+            "values": [
+              "Rename a label (chat)",
+              "Yes",
+              "0.015%",
+              "68 s"
+            ]
+          },
+          {
+            "measure": "ED-02",
+            "values": [
+              "Recolor one complex (chat)",
+              "Yes",
+              "0.74%",
+              "162 s"
+            ]
+          },
+          {
+            "measure": "ED-03",
+            "values": [
+              "Add a complex and arrow (chat)",
+              "Yes",
+              "1.11%",
+              "213 s"
+            ]
+          },
+          {
+            "measure": "ED-04",
+            "values": [
+              "Remove inside a box",
+              "Yes",
+              "132 px outside the box",
+              "78 s"
+            ]
+          },
+          {
+            "measure": "ED-05",
+            "values": [
+              "Replace a word inside a box",
+              "Yes",
+              "0 px outside",
+              "97 s"
+            ]
+          }
+        ],
+        "note": "Each edit cost 10 credits. Pixel counts use the 40/255 threshold."
+      },
+      "cases": [
+        {
+          "id": "ED-01",
+          "name": "Rename one label",
+          "date": "2026-12-17",
+          "input": "Change the red label \"Inhibits\" on the line from mTORC1 to Autophagy to \"Inhibition\", so it matches the other two inhibition labels. Keep everything else exactly as it is.",
+          "inputLabel": "Chat request",
+          "facts": [
+            {
+              "label": "Tool",
+              "value": "Chat edit (whole image)"
+            },
+            {
+              "label": "Time",
+              "value": "68 s"
+            },
+            {
+              "label": "Credits",
+              "value": "10"
+            },
+            {
+              "label": "Pixels changed",
+              "value": "615 (0.015%), one region"
+            }
+          ],
+          "checks": [
+            {
+              "dimension": "done",
+              "verdict": "pass",
+              "note": "The label reads “Inhibition” in the same red type."
+            },
+            {
+              "dimension": "scope",
+              "verdict": "pass",
+              "note": "All changed pixels are in the label; nothing else moved."
+            },
+            {
+              "dimension": "artifacts",
+              "verdict": "pass",
+              "note": "None visible."
+            }
+          ],
+          "figures": [
+            {
+              "label": "Before and after (crop)",
+              "images": [
+                {
+                  "src": "/images/benchmark/editing/e1-crop-before.webp",
+                  "alt": "Crop before the edit showing the label Inhibits",
+                  "width": 700,
+                  "height": 263,
+                  "caption": "Before"
+                },
+                {
+                  "src": "/images/benchmark/editing/e1-crop-after.webp",
+                  "alt": "Crop after the edit showing the label Inhibition",
+                  "width": 700,
+                  "height": 263,
+                  "caption": "After"
+                }
+              ]
+            },
+            {
+              "label": "Whole figure",
+              "images": [
+                {
+                  "src": "/images/benchmark/editing/e0-source.webp",
+                  "alt": "PI3K/AKT/mTOR pathway illustration used as the starting figure",
+                  "width": 1200,
+                  "height": 900,
+                  "caption": "Starting figure (uploaded)"
+                },
+                {
+                  "src": "/images/benchmark/editing/e1-relabel.webp",
+                  "alt": "Pathway figure after renaming the label",
+                  "width": 1200,
+                  "height": 900,
+                  "caption": "After ED-01"
+                },
+                {
+                  "src": "/images/benchmark/editing/e1-diff.webp",
+                  "alt": "Difference map of ED-01: changed pixels shown in colour",
+                  "width": 1200,
+                  "height": 900,
+                  "caption": "Changed pixels"
+                }
+              ]
+            }
+          ],
+          "sourceUrl": "https://scidrawai.com/benchmark/figure-editing#ed-01",
+          "verdictCounts": {
+            "pass": 3,
+            "partial": 0,
+            "fail": 0,
+            "na": 0
+          },
+          "imagePaths": [
+            "images/editing/e1-crop-before.webp",
+            "images/editing/e1-crop-after.webp",
+            "images/editing/e0-source.webp",
+            "images/editing/e1-relabel.webp",
+            "images/editing/e1-diff.webp"
+          ],
+          "downloads": []
+        },
+        {
+          "id": "ED-02",
+          "name": "Recolor one complex",
+          "date": "2026-12-17",
+          "input": "Recolor the mTORC1 complex (the mTOR, Raptor and mLST8 shapes) to medium purple. Do not change any text, arrow or other shape.",
+          "inputLabel": "Chat request",
+          "facts": [
+            {
+              "label": "Tool",
+              "value": "Chat edit (whole image)"
+            },
+            {
+              "label": "Time",
+              "value": "about 162 s"
+            },
+            {
+              "label": "Credits",
+              "value": "10"
+            },
+            {
+              "label": "Pixels changed",
+              "value": "30,248 (0.74%), one 288 × 192 px region"
+            }
+          ],
+          "checks": [
+            {
+              "dimension": "done",
+              "verdict": "pass",
+              "note": "mTOR, Raptor and mLST8 are purple; the “mTORC1” label stays black."
+            },
+            {
+              "dimension": "scope",
+              "verdict": "pass",
+              "note": "At 40/255 every change is in the complex. At 12/255, 0.99% changed, including faint drift elsewhere (about 0.25%) that is not visible."
+            },
+            {
+              "dimension": "artifacts",
+              "verdict": "pass",
+              "note": "None visible."
+            }
+          ],
+          "figures": [
+            {
+              "label": "Result",
+              "images": [
+                {
+                  "src": "/images/benchmark/editing/e2-recolor.webp",
+                  "alt": "Pathway figure with mTORC1 recolored purple",
+                  "width": 1200,
+                  "height": 900,
+                  "caption": "After ED-02"
+                },
+                {
+                  "src": "/images/benchmark/editing/e2-diff.webp",
+                  "alt": "Difference map of ED-02",
+                  "width": 1200,
+                  "height": 900,
+                  "caption": "Changed pixels"
+                }
+              ]
+            }
+          ],
+          "sourceUrl": "https://scidrawai.com/benchmark/figure-editing#ed-02",
+          "verdictCounts": {
+            "pass": 3,
+            "partial": 0,
+            "fail": 0,
+            "na": 0
+          },
+          "imagePaths": [
+            "images/editing/e2-recolor.webp",
+            "images/editing/e2-diff.webp"
+          ],
+          "downloads": []
+        },
+        {
+          "id": "ED-03",
+          "name": "Add a complex and an arrow",
+          "date": "2026-12-17",
+          "input": "Add mTORC2 to the right of mTORC1, drawn in the same style: three shapes labeled mTOR, Rictor and mSIN1, with the label \"mTORC2\" below. Draw a black activation arrow from mTORC2 up to AKT labeled \"Phosphorylation (S473)\". Keep every existing element and label unchanged.",
+          "inputLabel": "Chat request",
+          "facts": [
+            {
+              "label": "Tool",
+              "value": "Chat edit (whole image)"
+            },
+            {
+              "label": "Time",
+              "value": "about 213 s"
+            },
+            {
+              "label": "Credits",
+              "value": "10"
+            },
+            {
+              "label": "Pixels changed",
+              "value": "45,575 (1.11%), one 736 × 544 px region"
+            }
+          ],
+          "checks": [
+            {
+              "dimension": "done",
+              "verdict": "pass",
+              "note": "mTORC2 with its three subunits and the labeled arrow to AKT were added in the figure’s style."
+            },
+            {
+              "dimension": "scope",
+              "verdict": "partial",
+              "note": "One unrequested change: the “Inhibition” label on the AKT → TSC1/2 line moved from the right of the line to the left. Its text did not change."
+            },
+            {
+              "dimension": "artifacts",
+              "verdict": "pass",
+              "note": "None visible."
+            }
+          ],
+          "figures": [
+            {
+              "label": "Result",
+              "images": [
+                {
+                  "src": "/images/benchmark/editing/e3-add-mtorc2.webp",
+                  "alt": "Pathway figure with mTORC2 added",
+                  "width": 1200,
+                  "height": 900,
+                  "caption": "After ED-03"
+                },
+                {
+                  "src": "/images/benchmark/editing/e3-diff.webp",
+                  "alt": "Difference map of ED-03",
+                  "width": 1200,
+                  "height": 900,
+                  "caption": "Changed pixels"
+                }
+              ]
+            }
+          ],
+          "sourceUrl": "https://scidrawai.com/benchmark/figure-editing#ed-03",
+          "verdictCounts": {
+            "pass": 2,
+            "partial": 1,
+            "fail": 0,
+            "na": 0
+          },
+          "imagePaths": [
+            "images/editing/e3-add-mtorc2.webp",
+            "images/editing/e3-diff.webp"
+          ],
+          "downloads": []
+        },
+        {
+          "id": "ED-04",
+          "name": "Remove objects inside a box",
+          "date": "2026-12-17",
+          "input": "One red box (x 125, y 78, 453 × 260 px) around the four free insulin molecules; action Remove; no text.",
+          "inputLabel": "Region Redraw",
+          "facts": [
+            {
+              "label": "Tool",
+              "value": "Region Redraw, Remove"
+            },
+            {
+              "label": "Time",
+              "value": "about 78 s"
+            },
+            {
+              "label": "Credits",
+              "value": "10"
+            },
+            {
+              "label": "Pixels changed outside the box",
+              "value": "132, all within 8 px of the box edge"
+            }
+          ],
+          "checks": [
+            {
+              "dimension": "done",
+              "verdict": "pass",
+              "note": "All four free insulin molecules are gone; the labeled one and the receptor-bound one stay."
+            },
+            {
+              "dimension": "scope",
+              "verdict": "pass",
+              "note": "Outside the box, 132 px changed at 40/255, all at the box edge. At 12/255, 0.075% changed on saturated red edges, the same as decoding one JPEG with two different decoders."
+            },
+            {
+              "dimension": "artifacts",
+              "verdict": "partial",
+              "note": "A small grey ring (about 10 px) is left, and a brownish smudge appears where the box clipped the receptor-bound insulin."
+            }
+          ],
+          "figures": [
+            {
+              "label": "Before and after (crop)",
+              "images": [
+                {
+                  "src": "/images/benchmark/editing/e4-crop-before.webp",
+                  "alt": "Crop before removal with four free insulin molecules",
+                  "width": 700,
+                  "height": 389,
+                  "caption": "Before"
+                },
+                {
+                  "src": "/images/benchmark/editing/e4-crop-after.webp",
+                  "alt": "Crop after removal with a small grey ring and a smudge left",
+                  "width": 700,
+                  "height": 389,
+                  "caption": "After: note the ring and smudge"
+                }
+              ]
+            }
+          ],
+          "sourceUrl": "https://scidrawai.com/benchmark/figure-editing#ed-04",
+          "verdictCounts": {
+            "pass": 2,
+            "partial": 1,
+            "fail": 0,
+            "na": 0
+          },
+          "imagePaths": [
+            "images/editing/e4-crop-before.webp",
+            "images/editing/e4-crop-after.webp"
+          ],
+          "downloads": []
+        },
+        {
+          "id": "ED-05",
+          "name": "Replace a word inside a box",
+          "date": "2026-12-17",
+          "input": "One red box (x 1396, y 1229, 346 × 95 px) around \"Rapamycin\"; action Replace: \"In the red box, replace the word \"Rapamycin\" with \"Everolimus\" in the same red bold font, size and position. Change nothing else.\"",
+          "inputLabel": "Region Redraw",
+          "facts": [
+            {
+              "label": "Tool",
+              "value": "Region Redraw, Replace"
+            },
+            {
+              "label": "Time",
+              "value": "about 97 s"
+            },
+            {
+              "label": "Credits",
+              "value": "10"
+            },
+            {
+              "label": "Pixels changed outside the box",
+              "value": "0 at 12/255 or more (175 at 2/255)"
+            }
+          ],
+          "checks": [
+            {
+              "dimension": "done",
+              "verdict": "pass",
+              "note": "“Everolimus” is spelled correctly in the same red bold type, size and place."
+            },
+            {
+              "dimension": "scope",
+              "verdict": "pass",
+              "note": "Both versions are PNG, so the comparison is exact: no pixel outside the box changed by more than 2/255."
+            },
+            {
+              "dimension": "artifacts",
+              "verdict": "pass",
+              "note": "None visible."
+            }
+          ],
+          "figures": [
+            {
+              "label": "Before (top) and after (bottom), crop",
+              "images": [
+                {
+                  "src": "/images/benchmark/editing/e5-crop.webp",
+                  "alt": "Crop showing Rapamycin above and Everolimus below in the same style",
+                  "width": 800,
+                  "height": 540
+                }
+              ]
+            },
+            {
+              "label": "Final figure after all five edits",
+              "images": [
+                {
+                  "src": "/images/benchmark/editing/e5-region-replace.webp",
+                  "alt": "Final pathway figure after five edits",
+                  "width": 1200,
+                  "height": 900,
+                  "caption": "After ED-05"
+                }
+              ]
+            }
+          ],
+          "sourceUrl": "https://scidrawai.com/benchmark/figure-editing#ed-05",
+          "verdictCounts": {
+            "pass": 3,
+            "partial": 0,
+            "fail": 0,
+            "na": 0
+          },
+          "imagePaths": [
+            "images/editing/e5-crop.webp",
+            "images/editing/e5-region-replace.webp"
+          ],
+          "downloads": []
+        }
+      ],
+      "limitations": [
+        "One figure and one run per edit; the edits are chained, so each starts from the previous result.",
+        "Pixel counts measure what changed, not whether a change is visible. Crops and difference maps are shown so you can judge.",
+        "Done and artifacts were judged by our team, not blind and not by an external expert.",
+        "Evidence images (blots, gels, micrographs, medical images) are never edited by the product, so they are not tested here."
+      ],
+      "next": [
+        "Run each edit type three times on several figures.",
+        "Add arrow edits (change an activation to an inhibition) and layout moves."
+      ],
+      "changelog": [
+        {
+          "date": "2026-12-17",
+          "text": "First 5 cases."
+        }
+      ],
+      "sourceUrl": "https://scidrawai.com/benchmark/figure-editing",
+      "mdUrl": "https://scidrawai.com/benchmark/figure-editing.md",
+      "caseCount": 5,
+      "verdictCounts": {
+        "pass": 13,
+        "partial": 2,
+        "fail": 0,
+        "na": 0
+      }
+    },
+    {
+      "id": "methods-to-flowchart",
+      "path": "/benchmark/methods-to-flowchart",
+      "mdPath": "/benchmark/methods-to-flowchart.md",
+      "name": "Methods to flowchart",
+      "h1": "Methods-to-flowchart accuracy test",
+      "title": "Methods-to-flowchart accuracy test: 8 cases, every check shown",
+      "description": "We pasted eight methods paragraphs (CONSORT, PRISMA, Western blot, cohort selection, scRNA-seq, a machine learning pipeline, a Chinese-language animal study and a QC loop) into SciDraw AI Flowchart mode and checked each result for step coverage, branch and loop structure, number fidelity, invented content and language. Every input, result and verdict is on the page.",
+      "headline": "In 8 methods-to-flowchart cases run on 2026-12-17, SciDraw AI (scidrawai.com) kept every count and parameter correct in 8 of 8, drew the branch and loop structure fully right in 3 of 8, and made one structural error (a control group drawn as receiving LPS).",
+      "published": "2026-12-17",
+      "updated": "2026-12-17",
+      "setup": [
+        "Each paragraph was pasted as is into Flowchart mode of the live product at scidrawai.com, logged in to a normal account, with default settings.",
+        "Flowchart mode reads the text with a language model and draws native boxes, text and connectors; nothing is a picture.",
+        "Each case was run once. The figure shown is the PNG export of the first result, with no manual edits."
+      ],
+      "dimensions": [
+        {
+          "id": "coverage",
+          "name": "Step coverage",
+          "question": "Does every step and named method in the text appear?",
+          "alignsWith": [
+            "sciflow-bench",
+            "fepbench"
+          ]
+        },
+        {
+          "id": "structure",
+          "name": "Branches and loops",
+          "question": "Are order, parallel arms, side exclusions, loops and decisions drawn as the text describes?",
+          "alignsWith": [
+            "sciflow-bench"
+          ]
+        },
+        {
+          "id": "numbers",
+          "name": "Number fidelity",
+          "question": "Does every count, percentage, dose, time and threshold match the text?",
+          "alignsWith": [
+            "scimage",
+            "fepbench"
+          ]
+        },
+        {
+          "id": "invention",
+          "name": "No invented content",
+          "question": "Is anything added that the text does not say? Missing values flagged as “Not specified” count as correct.",
+          "alignsWith": [
+            "fepbench"
+          ]
+        },
+        {
+          "id": "language",
+          "name": "Language kept",
+          "question": "Are labels in the language of the input?"
+        }
+      ],
+      "results": {
+        "columns": [
+          "Dimension",
+          "Pass",
+          "Partial",
+          "Fail"
+        ],
+        "rows": [
+          {
+            "measure": "Step coverage",
+            "values": [
+              "6",
+              "2",
+              "0"
+            ]
+          },
+          {
+            "measure": "Branches and loops",
+            "values": [
+              "3",
+              "4",
+              "1"
+            ]
+          },
+          {
+            "measure": "Number fidelity",
+            "values": [
+              "8",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "measure": "No invented content",
+            "values": [
+              "8",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "measure": "Language kept",
+            "values": [
+              "8",
+              "0",
+              "0"
+            ]
+          }
+        ],
+        "note": "Counts of the 8 cases below. Median time to result: 15.8 s (13.0–27.8 s)."
+      },
+      "cases": [
+        {
+          "id": "FC-01",
+          "name": "Randomized trial (CONSORT)",
+          "date": "2026-12-17",
+          "input": "Of 412 patients assessed for eligibility, 86 were excluded: 61 did not meet the inclusion criteria, 17 declined to participate and 8 for other reasons. The remaining 326 patients were randomized: 163 were allocated to the study drug and 163 to placebo. In the study drug group, 12 were lost to follow-up and 5 discontinued treatment, leaving 146 analysed. In the placebo group, 9 were lost to follow-up and 7 discontinued treatment, leaving 147 analysed.",
+          "inputLabel": "Methods text pasted into Flowchart mode",
+          "facts": [
+            {
+              "label": "Mode",
+              "value": "Flowchart (Methods to flowchart)"
+            },
+            {
+              "label": "Time to result",
+              "value": "17.9 s"
+            },
+            {
+              "label": "Credits",
+              "value": "10"
+            },
+            {
+              "label": "Output",
+              "value": "Native shapes, text and connectors on the canvas"
+            }
+          ],
+          "checks": [
+            {
+              "dimension": "coverage",
+              "verdict": "pass",
+              "note": "All 14 steps."
+            },
+            {
+              "dimension": "structure",
+              "verdict": "pass",
+              "note": "13 of 13 connections right, including the two arms."
+            },
+            {
+              "dimension": "numbers",
+              "verdict": "pass",
+              "note": "All 14 counts match."
+            },
+            {
+              "dimension": "invention",
+              "verdict": "pass",
+              "note": "Nothing added."
+            },
+            {
+              "dimension": "language",
+              "verdict": "pass",
+              "note": "English."
+            }
+          ],
+          "figures": [
+            {
+              "label": "Result as exported (PNG, 300 DPI, not edited)",
+              "images": [
+                {
+                  "src": "/images/benchmark/flowchart/fc-01.webp",
+                  "alt": "Flowchart generated from the randomized trial (consort) methods text",
+                  "width": 900,
+                  "height": 1894
+                }
+              ]
+            }
+          ],
+          "notes": [
+            "The three exclusion reasons are stacked in one box. The tool warned that at the chosen width the smallest text would be 7 pt.",
+            "The canvas held 18 text objects, 18 shapes and 13 connectors, all editable."
+          ],
+          "sourceUrl": "https://scidrawai.com/benchmark/methods-to-flowchart#fc-01",
+          "verdictCounts": {
+            "pass": 5,
+            "partial": 0,
+            "fail": 0,
+            "na": 0
+          },
+          "imagePaths": [
+            "images/flowchart/fc-01.webp"
+          ],
+          "downloads": []
+        },
+        {
+          "id": "FC-02",
+          "name": "Systematic review (PRISMA)",
+          "date": "2026-12-17",
+          "input": "Database searches identified 1,284 records (PubMed 642, Embase 512, Cochrane Library 130). After 318 duplicates were removed, 966 records were screened by title and abstract and 871 were excluded. We assessed 95 full-text articles for eligibility and excluded 67: no control group (29), wrong outcome (21) and conference abstract only (17). Twenty-eight studies were included in the qualitative synthesis, and 19 of them in the meta-analysis.",
+          "inputLabel": "Methods text pasted into Flowchart mode",
+          "facts": [
+            {
+              "label": "Mode",
+              "value": "Flowchart (Methods to flowchart)"
+            },
+            {
+              "label": "Time to result",
+              "value": "13.3 s"
+            },
+            {
+              "label": "Credits",
+              "value": "10"
+            },
+            {
+              "label": "Output",
+              "value": "Native shapes, text and connectors on the canvas"
+            }
+          ],
+          "checks": [
+            {
+              "dimension": "coverage",
+              "verdict": "pass",
+              "note": "All stages."
+            },
+            {
+              "dimension": "structure",
+              "verdict": "partial",
+              "note": "The 5 stages connect in the right order, but exclusions sit inside the main boxes instead of PRISMA-style side boxes."
+            },
+            {
+              "dimension": "numbers",
+              "verdict": "pass",
+              "note": "All 14 numbers match."
+            },
+            {
+              "dimension": "invention",
+              "verdict": "pass",
+              "note": "Nothing added."
+            },
+            {
+              "dimension": "language",
+              "verdict": "pass",
+              "note": "English."
+            }
+          ],
+          "figures": [
+            {
+              "label": "Result as exported (PNG, 300 DPI, not edited)",
+              "images": [
+                {
+                  "src": "/images/benchmark/flowchart/fc-02.webp",
+                  "alt": "Flowchart generated from the systematic review (prisma) methods text",
+                  "width": 900,
+                  "height": 2901
+                }
+              ]
+            }
+          ],
+          "notes": [
+            "For a PRISMA 2020 layout with side boxes, the free PRISMA generator draws the official template from typed counts."
+          ],
+          "sourceUrl": "https://scidrawai.com/benchmark/methods-to-flowchart#fc-02",
+          "verdictCounts": {
+            "pass": 4,
+            "partial": 1,
+            "fail": 0,
+            "na": 0
+          },
+          "imagePaths": [
+            "images/flowchart/fc-02.webp"
+          ],
+          "downloads": []
+        },
+        {
+          "id": "FC-03",
+          "name": "Western blot protocol",
+          "date": "2026-12-17",
+          "input": "Cells were lysed in RIPA buffer on ice for 30 min and centrifuged at 12,000 × g for 15 min at 4 °C. Protein concentration was measured with a BCA assay. 30 µg of protein per lane was separated by 10% SDS-PAGE and transferred to a PVDF membrane at 100 V for 90 min. The membrane was blocked with 5% non-fat milk for 1 h, incubated with the primary antibody overnight at 4 °C, then with an HRP-conjugated secondary antibody for 1 h at room temperature, and bands were detected by ECL.",
+          "inputLabel": "Methods text pasted into Flowchart mode",
+          "facts": [
+            {
+              "label": "Mode",
+              "value": "Flowchart (Methods to flowchart)"
+            },
+            {
+              "label": "Time to result",
+              "value": "13.7 s"
+            },
+            {
+              "label": "Credits",
+              "value": "10"
+            },
+            {
+              "label": "Output",
+              "value": "Native shapes, text and connectors on the canvas"
+            }
+          ],
+          "checks": [
+            {
+              "dimension": "coverage",
+              "verdict": "pass",
+              "note": "All 9 steps."
+            },
+            {
+              "dimension": "structure",
+              "verdict": "pass",
+              "note": "Linear order is right."
+            },
+            {
+              "dimension": "numbers",
+              "verdict": "pass",
+              "note": "Every time, temperature, speed, voltage and amount matches."
+            },
+            {
+              "dimension": "invention",
+              "verdict": "pass",
+              "note": "The antibody dilutions are not in the text; the chart shows “Not specified” twice instead of inventing them."
+            },
+            {
+              "dimension": "language",
+              "verdict": "pass",
+              "note": "English."
+            }
+          ],
+          "figures": [
+            {
+              "label": "Result as exported (PNG, 300 DPI, not edited)",
+              "images": [
+                {
+                  "src": "/images/benchmark/flowchart/fc-03.webp",
+                  "alt": "Flowchart generated from the western blot protocol methods text",
+                  "width": 900,
+                  "height": 1068
+                }
+              ]
+            }
+          ],
+          "sourceUrl": "https://scidrawai.com/benchmark/methods-to-flowchart#fc-03",
+          "verdictCounts": {
+            "pass": 5,
+            "partial": 0,
+            "fail": 0,
+            "na": 0
+          },
+          "imagePaths": [
+            "images/flowchart/fc-03.webp"
+          ],
+          "downloads": []
+        },
+        {
+          "id": "FC-04",
+          "name": "Retrospective cohort selection",
+          "date": "2026-12-17",
+          "input": "We identified 5,620 adults admitted with sepsis between 2018 and 2023. We excluded patients younger than 18 years (n = 112), those with missing lactate measurements (n = 438) and those transferred from another hospital (n = 270). Of the 4,800 eligible patients, 1,150 received early antibiotics within 1 hour and 3,650 received delayed antibiotics. Both groups were followed for 28-day mortality.",
+          "inputLabel": "Methods text pasted into Flowchart mode",
+          "facts": [
+            {
+              "label": "Mode",
+              "value": "Flowchart (Methods to flowchart)"
+            },
+            {
+              "label": "Time to result",
+              "value": "13.3 s"
+            },
+            {
+              "label": "Credits",
+              "value": "10"
+            },
+            {
+              "label": "Output",
+              "value": "Native shapes, text and connectors on the canvas"
+            }
+          ],
+          "checks": [
+            {
+              "dimension": "coverage",
+              "verdict": "pass",
+              "note": "All steps."
+            },
+            {
+              "dimension": "structure",
+              "verdict": "partial",
+              "note": "The two arms branch and merge at follow-up correctly; the three exclusions are drawn as steps in the main line instead of side branches."
+            },
+            {
+              "dimension": "numbers",
+              "verdict": "pass",
+              "note": "All counts match and add up (5,620 − 112 − 438 − 270 = 4,800; 1,150 + 3,650 = 4,800), with 2018–2023 and 28 days."
+            },
+            {
+              "dimension": "invention",
+              "verdict": "pass",
+              "note": "Nothing added."
+            },
+            {
+              "dimension": "language",
+              "verdict": "pass",
+              "note": "English."
+            }
+          ],
+          "figures": [
+            {
+              "label": "Result as exported (PNG, 300 DPI, not edited)",
+              "images": [
+                {
+                  "src": "/images/benchmark/flowchart/fc-04.webp",
+                  "alt": "Flowchart generated from the retrospective cohort selection methods text",
+                  "width": 900,
+                  "height": 1529
+                }
+              ]
+            }
+          ],
+          "sourceUrl": "https://scidrawai.com/benchmark/methods-to-flowchart#fc-04",
+          "verdictCounts": {
+            "pass": 4,
+            "partial": 1,
+            "fail": 0,
+            "na": 0
+          },
+          "imagePaths": [
+            "images/flowchart/fc-04.webp"
+          ],
+          "downloads": []
+        },
+        {
+          "id": "FC-05",
+          "name": "Single-cell RNA-seq analysis",
+          "date": "2026-12-17",
+          "input": "Raw reads were aligned with Cell Ranger. Cells with fewer than 200 detected genes, more than 6,000 genes or more than 10% mitochondrial reads were removed. Data were normalized with SCTransform, reduced with PCA (first 30 components) and batch-corrected with Harmony. Cells were clustered with the Leiden algorithm (resolution 0.8) and visualized with UMAP. Clusters were annotated with canonical marker genes, and differential expression was tested with the Wilcoxon rank-sum test (adjusted p < 0.05).",
+          "inputLabel": "Methods text pasted into Flowchart mode",
+          "facts": [
+            {
+              "label": "Mode",
+              "value": "Flowchart (Methods to flowchart)"
+            },
+            {
+              "label": "Time to result",
+              "value": "18.3 s"
+            },
+            {
+              "label": "Credits",
+              "value": "10"
+            },
+            {
+              "label": "Output",
+              "value": "Native shapes, text and connectors on the canvas"
+            }
+          ],
+          "checks": [
+            {
+              "dimension": "coverage",
+              "verdict": "partial",
+              "note": "All 9 steps, but the test name “Wilcoxon rank-sum” is left out of the last step."
+            },
+            {
+              "dimension": "structure",
+              "verdict": "pass",
+              "note": "Linear order is right."
+            },
+            {
+              "dimension": "numbers",
+              "verdict": "pass",
+              "note": "200 / 6,000 / 10%, 30 components, resolution 0.8 and p < 0.05 all match."
+            },
+            {
+              "dimension": "invention",
+              "verdict": "pass",
+              "note": "Nothing added."
+            },
+            {
+              "dimension": "language",
+              "verdict": "pass",
+              "note": "English."
+            }
+          ],
+          "figures": [
+            {
+              "label": "Result as exported (PNG, 300 DPI, not edited)",
+              "images": [
+                {
+                  "src": "/images/benchmark/flowchart/fc-05.webp",
+                  "alt": "Flowchart generated from the single-cell rna-seq analysis methods text",
+                  "width": 900,
+                  "height": 948
+                }
+              ]
+            }
+          ],
+          "sourceUrl": "https://scidrawai.com/benchmark/methods-to-flowchart#fc-05",
+          "verdictCounts": {
+            "pass": 4,
+            "partial": 1,
+            "fail": 0,
+            "na": 0
+          },
+          "imagePaths": [
+            "images/flowchart/fc-05.webp"
+          ],
+          "downloads": []
+        },
+        {
+          "id": "FC-06",
+          "name": "Machine learning pipeline",
+          "date": "2026-12-17",
+          "input": "A dataset of 10,000 labeled chest X-ray images was split into training (70%), validation (15%) and test (15%) sets. Images were resized to 512 × 512 and augmented with random flips and rotations. A ResNet-50 model pretrained on ImageNet was fine-tuned on the training set. After each epoch, the model was evaluated on the validation set; training stopped when the validation loss had not improved for 5 epochs. The best checkpoint was then evaluated once on the test set, reporting AUC and F1 score.",
+          "inputLabel": "Methods text pasted into Flowchart mode",
+          "facts": [
+            {
+              "label": "Mode",
+              "value": "Flowchart (Methods to flowchart)"
+            },
+            {
+              "label": "Time to result",
+              "value": "27.8 s"
+            },
+            {
+              "label": "Credits",
+              "value": "10"
+            },
+            {
+              "label": "Output",
+              "value": "Native shapes, text and connectors on the canvas"
+            }
+          ],
+          "checks": [
+            {
+              "dimension": "coverage",
+              "verdict": "partial",
+              "note": "All steps, but “pretrained on ImageNet” is left out."
+            },
+            {
+              "dimension": "structure",
+              "verdict": "partial",
+              "note": "The early-stopping decision is drawn, but its “No” loop returns to “Evaluate on validation set” instead of to the training step."
+            },
+            {
+              "dimension": "numbers",
+              "verdict": "pass",
+              "note": "10,000, 70/15/15, 512 × 512, patience 5, AUC and F1 all match."
+            },
+            {
+              "dimension": "invention",
+              "verdict": "pass",
+              "note": "Nothing invented; several parameters the text omits are shown as “Not specified”, which adds clutter."
+            },
+            {
+              "dimension": "language",
+              "verdict": "pass",
+              "note": "English."
+            }
+          ],
+          "figures": [
+            {
+              "label": "Result as exported (PNG, 300 DPI, not edited)",
+              "images": [
+                {
+                  "src": "/images/benchmark/flowchart/fc-06.webp",
+                  "alt": "Flowchart generated from the machine learning pipeline methods text",
+                  "width": 900,
+                  "height": 966
+                }
+              ]
+            }
+          ],
+          "sourceUrl": "https://scidrawai.com/benchmark/methods-to-flowchart#fc-06",
+          "verdictCounts": {
+            "pass": 3,
+            "partial": 2,
+            "fail": 0,
+            "na": 0
+          },
+          "imagePaths": [
+            "images/flowchart/fc-06.webp"
+          ],
+          "downloads": []
+        },
+        {
+          "id": "FC-07",
+          "name": "Animal study (Chinese input)",
+          "date": "2026-12-17",
+          "input": "Forty C57BL/6 mice were randomly divided into 4 groups of 10: control, model, low-dose and high-dose. Except for the control group, all groups received an intraperitoneal injection of LPS (5 mg/kg) to induce acute lung injury. The low-dose and high-dose groups were given 10 mg/kg and 50 mg/kg by oral gavage for 14 consecutive days. On day 15, serum and lung tissue were collected for ELISA, HE staining and Western blot.",
+          "inputLabel": "Methods text pasted into Flowchart mode (typed in Chinese; English translation shown)",
+          "facts": [
+            {
+              "label": "Mode",
+              "value": "Flowchart (Methods to flowchart)"
+            },
+            {
+              "label": "Time to result",
+              "value": "20.3 s"
+            },
+            {
+              "label": "Credits",
+              "value": "10"
+            },
+            {
+              "label": "Output",
+              "value": "Native shapes, text and connectors on the canvas"
+            }
+          ],
+          "checks": [
+            {
+              "dimension": "coverage",
+              "verdict": "pass",
+              "note": "All steps and assays appear."
+            },
+            {
+              "dimension": "structure",
+              "verdict": "fail",
+              "note": "The four groups are not drawn as arms, so LPS appears to be given to all mice although the text excludes the control group. ELISA, HE staining and Western blot are drawn in sequence rather than in parallel."
+            },
+            {
+              "dimension": "numbers",
+              "verdict": "pass",
+              "note": "40 mice, 4 × 10, 5 mg/kg, 10 and 50 mg/kg, 14 days and day 15 all match."
+            },
+            {
+              "dimension": "invention",
+              "verdict": "pass",
+              "note": "Nothing added."
+            },
+            {
+              "dimension": "language",
+              "verdict": "pass",
+              "note": "Labels stay in Chinese."
+            }
+          ],
+          "figures": [
+            {
+              "label": "Result as exported (PNG, 300 DPI, not edited)",
+              "images": [
+                {
+                  "src": "/images/benchmark/flowchart/fc-07.webp",
+                  "alt": "Flowchart generated from the animal study (chinese input) methods text",
+                  "width": 900,
+                  "height": 1116
+                }
+              ]
+            }
+          ],
+          "notes": [
+            "This is the one result we would not put in a paper without editing: the arms need redrawing by hand or with a follow-up request."
+          ],
+          "sourceUrl": "https://scidrawai.com/benchmark/methods-to-flowchart#fc-07",
+          "verdictCounts": {
+            "pass": 4,
+            "partial": 0,
+            "fail": 1,
+            "na": 0
+          },
+          "imagePaths": [
+            "images/flowchart/fc-07.webp"
+          ],
+          "downloads": []
+        },
+        {
+          "id": "FC-08",
+          "name": "Quality-control loop (decision)",
+          "date": "2026-12-17",
+          "input": "Total RNA was extracted from each tissue sample and its RNA integrity number (RIN) was measured. If the RIN was below 7, RNA was extracted again from a backup aliquot, up to two times; samples that still failed were excluded. Samples with RIN of 7 or higher were reverse-transcribed into cDNA and analysed by qPCR in triplicate. Relative expression was calculated with the 2^-ΔΔCt method using GAPDH as the reference gene.",
+          "inputLabel": "Methods text pasted into Flowchart mode",
+          "facts": [
+            {
+              "label": "Mode",
+              "value": "Flowchart (Methods to flowchart)"
+            },
+            {
+              "label": "Time to result",
+              "value": "13 s"
+            },
+            {
+              "label": "Credits",
+              "value": "10"
+            },
+            {
+              "label": "Output",
+              "value": "Native shapes, text and connectors on the canvas"
+            }
+          ],
+          "checks": [
+            {
+              "dimension": "coverage",
+              "verdict": "pass",
+              "note": "All steps."
+            },
+            {
+              "dimension": "structure",
+              "verdict": "partial",
+              "note": "The RIN < 7 decision, re-extraction up to two times and exclusion are right, but the re-measure loop is folded into one “still failing” decision instead of returning to the RIN check."
+            },
+            {
+              "dimension": "numbers",
+              "verdict": "pass",
+              "note": "RIN 7, two retries, triplicate, 2^-ΔΔCt and GAPDH match."
+            },
+            {
+              "dimension": "invention",
+              "verdict": "pass",
+              "note": "Nothing added."
+            },
+            {
+              "dimension": "language",
+              "verdict": "pass",
+              "note": "English."
+            }
+          ],
+          "figures": [
+            {
+              "label": "Result as exported (PNG, 300 DPI, not edited)",
+              "images": [
+                {
+                  "src": "/images/benchmark/flowchart/fc-08.webp",
+                  "alt": "Flowchart generated from the quality-control loop (decision) methods text",
+                  "width": 900,
+                  "height": 1378
+                }
+              ]
+            }
+          ],
+          "sourceUrl": "https://scidrawai.com/benchmark/methods-to-flowchart#fc-08",
+          "verdictCounts": {
+            "pass": 4,
+            "partial": 1,
+            "fail": 0,
+            "na": 0
+          },
+          "imagePaths": [
+            "images/flowchart/fc-08.webp"
+          ],
+          "downloads": []
+        }
+      ],
+      "limitations": [
+        "One run per case. A second run can lay the same text out differently.",
+        "Scored by our team with Claude’s help against the source text, not blind and not by an external expert.",
+        "The eight paragraphs were written by us in the style of published methods sections; they are not copied from papers."
+      ],
+      "next": [
+        "Repeat each case three times to measure run-to-run variation.",
+        "Add real, published methods sections with their original figure as the reference.",
+        "Add three-arm trials and nested loops."
+      ],
+      "related": [
+        {
+          "label": "Free PRISMA flow diagram generator (no AI, counts checked)",
+          "href": "/tools/prisma-flow-diagram-generator"
+        },
+        {
+          "label": "Free CONSORT diagram generator (no AI, counts checked)",
+          "href": "/tools/consort-diagram-generator"
+        }
+      ],
+      "changelog": [
+        {
+          "date": "2026-12-17",
+          "text": "First 8 cases."
+        }
+      ],
+      "sourceUrl": "https://scidrawai.com/benchmark/methods-to-flowchart",
+      "mdUrl": "https://scidrawai.com/benchmark/methods-to-flowchart.md",
+      "caseCount": 8,
+      "verdictCounts": {
+        "pass": 33,
+        "partial": 6,
+        "fail": 1,
+        "na": 0
+      }
+    },
+    {
+      "id": "export-quality",
+      "path": "/benchmark/export-quality",
+      "mdPath": "/benchmark/export-quality.md",
+      "name": "Export quality",
+      "h1": "Export quality test: resolution, editable text and vector output",
+      "title": "Export quality test: PNG, TIFF, SVG and PPTX checked file by file",
+      "description": "We exported one SciDraw AI flowchart (the CONSORT case FC-01) as PNG, TIFF, SVG and PowerPoint and opened each file to check pixel size, DPI, colour mode, whether text stays editable text, whether shapes stay vectors and whether any picture is embedded. The SVG and PPTX files are available to download so you can check them yourself.",
+      "headline": "In an export test on 2026-12-17, a SciDraw AI (scidrawai.com) flowchart exported as SVG and PowerPoint kept all 40 text runs as live, editable text with no embedded pictures, and the TIFF came out at 600 DPI (3945 × 8303 px, RGB, no alpha).",
+      "published": "2026-12-17",
+      "updated": "2026-12-17",
+      "setup": [
+        "Source: the FC-01 CONSORT flowchart from the methods-to-flowchart test, drawn as native shapes, text and connectors.",
+        "Each format was exported from the live product with default options and then opened with standard tools (an image library for PNG/TIFF, the raw XML for SVG and PPTX)."
+      ],
+      "dimensions": [
+        {
+          "id": "resolution",
+          "name": "Resolution and size",
+          "question": "Do the pixel size and DPI match what the export dialog promised?"
+        },
+        {
+          "id": "editable",
+          "name": "Editable text",
+          "question": "Is every label live text that can be selected and changed, not outlines or a picture?"
+        },
+        {
+          "id": "vector",
+          "name": "Vector shapes",
+          "question": "Are boxes and arrows vector objects, with no embedded raster picture?"
+        },
+        {
+          "id": "fidelity",
+          "name": "Content kept",
+          "question": "Are all numbers and labels of the canvas present in the file?"
+        }
+      ],
+      "results": {
+        "columns": [
+          "Format",
+          "Credits",
+          "What we found"
+        ],
+        "rows": [
+          {
+            "measure": "PNG",
+            "values": [
+              "Free",
+              "1972 × 4151 px, 300 DPI in the file metadata"
+            ]
+          },
+          {
+            "measure": "TIFF",
+            "values": [
+              "Free",
+              "3945 × 8303 px at 600 DPI, RGB, no alpha channel, LZW compression"
+            ]
+          },
+          {
+            "measure": "SVG",
+            "values": [
+              "30",
+              "167 mm wide; 40 text and 45 tspan elements; 0 embedded images; all 13 numbers as live text"
+            ]
+          },
+          {
+            "measure": "PowerPoint",
+            "values": [
+              "30",
+              "48 shapes and 4 connectors; 40 editable text runs; 0 pictures; no media folder"
+            ]
+          }
+        ]
+      },
+      "cases": [
+        {
+          "id": "EX-01",
+          "name": "CONSORT flowchart in four formats",
+          "date": "2026-12-17",
+          "input": "FC-01 CONSORT flowchart (18 text objects, 18 shapes, 13 connectors on the canvas), exported as PNG, TIFF, SVG and PowerPoint.",
+          "inputLabel": "Source figure",
+          "facts": [
+            {
+              "label": "Source",
+              "value": "Methods-to-flowchart case FC-01"
+            },
+            {
+              "label": "Formats",
+              "value": "PNG, TIFF, SVG, PPTX"
+            },
+            {
+              "label": "Example text run in the PPTX",
+              "value": "“Assess patients for eligibility”, “(n = 412 patients)”"
+            }
+          ],
+          "checks": [
+            {
+              "dimension": "resolution",
+              "verdict": "pass",
+              "note": "PNG 300 DPI and TIFF 600 DPI, as chosen in the dialog."
+            },
+            {
+              "dimension": "editable",
+              "verdict": "pass",
+              "note": "SVG: 40 text elements. PPTX: 40 text runs in shapes. None outlined."
+            },
+            {
+              "dimension": "vector",
+              "verdict": "pass",
+              "note": "No raster image in the SVG or PPTX."
+            },
+            {
+              "dimension": "fidelity",
+              "verdict": "pass",
+              "note": "All 13 numbers of the flowchart are present as text in the SVG."
+            }
+          ],
+          "figures": [
+            {
+              "label": "The exported figure (PNG)",
+              "images": [
+                {
+                  "src": "/images/benchmark/flowchart/fc-01.webp",
+                  "alt": "CONSORT flowchart that was exported in four formats",
+                  "width": 900,
+                  "height": 1894
+                }
+              ]
+            }
+          ],
+          "downloads": [
+            {
+              "label": "SVG file (14 KB)",
+              "path": "downloads/fc-01-consort.svg",
+              "url": "https://scidrawai.com/downloads/benchmark/fc-01-consort.svg"
+            },
+            {
+              "label": "PowerPoint file (15 KB)",
+              "path": "downloads/fc-01-consort.pptx",
+              "url": "https://scidrawai.com/downloads/benchmark/fc-01-consort.pptx"
+            }
+          ],
+          "sourceUrl": "https://scidrawai.com/benchmark/export-quality#ex-01",
+          "verdictCounts": {
+            "pass": 4,
+            "partial": 0,
+            "fail": 0,
+            "na": 0
+          },
+          "imagePaths": [
+            "images/flowchart/fc-01.webp"
+          ]
+        }
+      ],
+      "limitations": [
+        "One figure, drawn as native shapes. Figures that are a single AI picture are redrawn into editable shapes when exported as SVG or PPTX; that path is not covered yet.",
+        "Files were checked by reading their contents, not by opening them in Illustrator, Inkscape or PowerPoint."
+      ],
+      "next": [
+        "Picture-to-SVG and picture-to-PPTX redraws of AI illustrations.",
+        "Opening each file in Illustrator, Inkscape, PowerPoint and Keynote, and checking fonts.",
+        "Journal checks: CMYK, line widths and minimum text size at column width."
+      ],
+      "related": [
+        {
+          "label": "Credit cost of each export format",
+          "href": "/pricing"
+        }
+      ],
+      "changelog": [
+        {
+          "date": "2026-12-17",
+          "text": "First case."
+        }
+      ],
+      "sourceUrl": "https://scidrawai.com/benchmark/export-quality",
+      "mdUrl": "https://scidrawai.com/benchmark/export-quality.md",
+      "caseCount": 1,
+      "verdictCounts": {
+        "pass": 4,
+        "partial": 0,
+        "fail": 0,
+        "na": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this benchmark dataset or cite these test cases, please cite it using the metadata below."
+type: dataset
+title: "OpenSciFig Benchmark v1.0: Scientific Figure Accuracy, Editing, Flowcharts, and Export Quality"
+version: 1.0.0
+date-released: 2026-12-19
+license: CC-BY-4.0
+repository-code: "https://github.com/openscifig/scifig-benchmark"
+url: "https://scidrawai.com/benchmark"
+authors:
+  - name: "OpenSciFig"
+    website: "https://scidrawai.com"
+keywords:
+  - scientific-figures
+  - benchmark
+  - prisma
+  - consort
+  - graphical-abstract
+  - vector-export
+  - evaluation
