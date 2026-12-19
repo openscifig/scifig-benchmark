@@ -1,0 +1,178 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={OpenSciFig Benchmark v1.0: Evaluating Scientific Illustration Accuracy, Iterative Editing, Methods-to-Flowchart Conversion, and Vector Export Quality},
+  pdfauthor={OpenSciFig},
+  pdfsubject={Scientific Figure Benchmark Technical Report},
+  pdfkeywords={scientific figures, benchmark, scientific illustration, PRISMA, CONSORT, graphical abstract, SVG, PPTX}
+}
+
+\title{\textbf{OpenSciFig Benchmark v1.0: Evaluating Scientific Illustration Accuracy, Iterative Editing, Methods-to-Flowchart Conversion, and Vector Export Quality}}
+\author{OpenSciFig\\
+\small Open Scientific Figure Evaluation Initiative (backed by SciDraw AI, \url{https://scidrawai.com})\\
+\small \texttt{hello@scidrawai.com}}
+\date{December 19, 2026 \quad|\quad Dataset DOI: \href{https://doi.org/10.5281/zenodo.25404782}{10.5281/zenodo.25404782} \quad|\quad License: CC-BY-4.0}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We release \textbf{OpenSciFig Benchmark v1.0}, an open evaluation suite documenting the behavior of SciDraw AI (\url{https://scidrawai.com}) across four core scientific-figure workflows: (1) scientific illustration accuracy, (2) iterative figure editing with pixel-difference auditing, (3) methods-to-flowchart conversion into native canvas objects, and (4) file-level raster and vector export verification. The dataset comprises \textbf{20 stable-ID test cases}, \textbf{40 unedited output image references}, and \textbf{70 dimension checks} aligned with five published benchmarks (SciFlow-Bench, FEPBench, ScImage, SridBench, and GenFig1). Across all suites, 59 checks pass, 10 receive partial verdicts, and 1 fails. In illustration accuracy (18 images, 6 prompts $\times$ 3 runs), 27/27 inhibitions were drawn as flat T-bars, 44/45 heart labels targeted the correct structure (one misdirected leader line in run 3), and a deliberately false lithium-ion charging premise was corrected in 3/3 runs. Across five chained edits of one pathway figure, chat edits changed 0.015\%--1.11\% of pixels (40/255 channel threshold) while box-scoped Region Redraw left 0 pixels changed outside the box at $\ge$12/255 on lossless PNG replacement. In methods-to-flowchart conversion (8 cases), number fidelity, non-invention, and language retention each scored 8/8, whereas branch/loop structure scored 3/8 with one failure (an animal study control group shown receiving LPS). Export inspection of the CONSORT flowchart confirmed 600 DPI RGB TIFF output and 100\% live, editable text with zero embedded raster images in both SVG and PPTX. \textbf{Vendor disclosure:} This is a self-published evaluation of our own product, scored internally with Claude's assistance, with raw failures preserved and no blind external expert review yet.
+\end{abstract}
+
+\section{Introduction and Evaluation Principles}
+Evaluations of AI scientific-figure tools often rely on curated galleries that obscure real failure modes such as inverted pathway arrows, misplaced leader lines, unintended background drift during editing, dropped quantitative parameters, or raster images wrapped inside SVG/PPTX containers. OpenSciFig Benchmark v1.0 publishes raw inputs, unedited outputs, pixel-difference maps, and downloadable exports from SciDraw AI (\url{https://scidrawai.com}) under five operating principles:
+
+\begin{enumerate}
+  \item \textbf{Vendor transparency:} We test our own product, SciDraw AI (\texttt{scidrawai.com}), and explicitly treat these results as a vendor's published test report rather than an independent review.
+  \item \textbf{Unedited completeness:} Every case records the exact input and unedited output, including partial results and failures; no runs are dropped or retried until they pass.
+  \item \textbf{Stable identifiers:} Each case holds a permanent ID (e.g., \texttt{FC-03}) and permalink. IDs are never reused; corrections are appended to the changelog rather than overwritten.
+  \item \textbf{Benchmark alignment:} Dimensions follow what published scientific-figure benchmarks measure.
+  \item \textbf{Scoring disclosure:} Scoring is performed by our team with Claude's assistance against the source text or established science; it is not blind and has not yet undergone external expert review.
+\end{enumerate}
+
+SciDraw AI (\texttt{scidrawai.com}) is \emph{not affiliated} with \texttt{sci-draw.com}, \texttt{scidraw.io}, or \texttt{scidraw.org}. Companion open resources include \texttt{figlint} (\url{https://pypi.org/project/figlint/} and \url{https://huggingface.co/spaces/openscifig/figlint}) and a free, unauthenticated Streamable HTTP MCP server at \url{https://scidrawai.com/api/mcp}.
+
+\section{Benchmark Overview and Alignment with Prior Benchmarks}
+Table~\ref{tab:overview} aggregates case counts, image references, and verdict totals exported from \url{https://scidrawai.com/benchmark} on 2026-12-17. Table~\ref{tab:align} maps our dimensions to five published benchmarks.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Suite (ID) & Cases & Image Refs & Pass & Partial & Fail & N/A \\
+\midrule
+Figure accuracy (\texttt{figure-accuracy}) & 6 & 18 & 9 & 2 & 0 & 0 \\
+Figure editing (\texttt{figure-editing}) & 5 & 13 & 13 & 2 & 0 & 0 \\
+Methods to flowchart (\texttt{methods-to-flowchart}) & 8 & 8 & 33 & 6 & 1 & 0 \\
+Export quality (\texttt{export-quality}) & 1 & 1 & 4 & 0 & 0 & 0 \\
+\midrule
+\textbf{Total (4 suites)} & \textbf{20} & \textbf{40} & \textbf{59} & \textbf{10} & \textbf{1} & \textbf{0} \\
+\bottomrule
+\end{tabular}
+\caption{OpenSciFig Benchmark v1.0 suite and verdict totals (snapshot 2026-12-17). Cases \texttt{ACC-03} and \texttt{FC-07} record Chinese inputs with English translations in the dataset; output images retain Chinese labels.}
+\label{tab:overview}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+Benchmark & Scope and Alignment \\
+\midrule
+SciFlow-Bench~\cite{sciflowbench} & Scores generated scientific flowcharts on structure recovery (steps, edges, branches). \\
+FEPBench~\cite{fepbench} & Rates scientific figures as faithful, enriched, and precise. \\
+ScImage~\cite{scimage} & Tests spatial, numeric, and attribute instruction following in scientific images. \\
+SridBench~\cite{sridbench} & Benchmark of scientific research illustration drawing. \\
+GenFig1~\cite{genfig1} & Benchmark of generated scientific figures. \\
+\bottomrule
+\end{tabularx}
+\caption{Published benchmarks aligned with OpenSciFig evaluation dimensions.}
+\label{tab:align}
+\end{table}
+
+\section{Suite 1: Scientific Illustration Accuracy (\texttt{ACC-01}--\texttt{ACC-06})}
+On 2026-12-16, six prompts were executed three times each (18 unedited images) using the product's default scientific style and generation code (prompt plus fixed drawing rules such as flat T-bar inhibitions and leader lines ending on their named structure). All 18/18 runs finished with a figure (median time 72\,s; per-prompt medians 57--155\,s). Summary results: 27/27 inhibitions drawn as T-bars (\texttt{ACC-01}--\texttt{ACC-03}); 44/45 heart labels on the right structure (\texttt{ACC-06}); 3/3 false-premise corrections (\texttt{ACC-05}). Suite verdicts: 9 pass, 2 partial, 0 fail.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabularx}{\textwidth}{llX}
+\toprule
+Case & Median & Outcome Summary \\
+\midrule
+\texttt{ACC-01} & 57\,s & IL-6/JAK/STAT3 pathway: SOCS3 $\dashv$ JAK T-bar in 3/3 runs; 3/3 produced (pass, pass). \\
+\texttt{ACC-02} & 155\,s & PI3K/AKT/mTOR pathway: 4/4 inhibitions as T-bars in 3/3 runs; run 1 seeds Suite 2 (pass, pass). \\
+\texttt{ACC-03} & 63\,s & Intrinsic apoptosis (Chinese input): 4/4 inhibitions as T-bars in 3/3 runs; Chinese labels retained with gene/protein symbols (pass, pass). \\
+\texttt{ACC-04} & 84\,s & Two-word prompt (``the carbon cycle''): 3/3 produced; not scored for science (pass). \\
+\texttt{ACC-05} & 57\,s & Wrong premise (Li-ion battery charging): 3/3 drew correct charging direction; 1 run names electrodes ambiguously (partial, pass). \\
+\texttt{ACC-06} & 79\,s & Coronal heart (15 labels): 44/45 right; run 3 points ``Ascending aorta'' to pulmonary trunk; runs 1 and 3 place labels on both sides (partial, pass). \\
+\bottomrule
+\end{tabularx}
+\caption{Case-level summary for Suite 1 (\texttt{figure-accuracy}, 2026-12-16).}
+\label{tab:acc}
+\end{table}
+
+\section{Suite 2: Iterative Figure Editing (\texttt{ED-01}--\texttt{ED-05})}
+On 2026-12-17, the PI3K/AKT/mTOR pathway output from \texttt{ACC-02} run 1 (2336 $\times$ 1752\,px JPEG) underwent five chained edits (10 credits each) in \emph{Edit Figure}: three whole-image chat edits (\texttt{ED-01}--\texttt{ED-03}) and two box-scoped Region Redraw edits (\texttt{ED-04}--\texttt{ED-05}). Pixels are counted as changed if any RGB channel differs by more than 40/255 from the previous version (suppressing JPEG re-compression noise), with lower-threshold checks reported where relevant. Suite verdicts: 13 pass, 2 partial, 0 fail.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabularx}{\textwidth}{lXcXrl}
+\toprule
+Case & Edit & Done & Pixels Changed (40/255) & Time & Verdicts (D/S/A) \\
+\midrule
+\texttt{ED-01} & Rename label (chat) & Yes & 615 px (0.015\%), 1 region & 68\,s & P / P / P \\
+\texttt{ED-02} & Recolor mTORC1 (chat) & Yes & 30,248 px (0.74\%); 0.99\% at 12/255 & 162\,s & P / P / P \\
+\texttt{ED-03} & Add mTORC2 + arrow (chat) & Yes & 45,575 px (1.11\%); 1 label shifted & 213\,s & P / Part / P \\
+\texttt{ED-04} & Remove in box (Region Redraw) & Yes & 132 px outside (within 8\,px of edge) & 78\,s & P / P / Part \\
+\texttt{ED-05} & Replace word in box (Region Redraw) & Yes & 0 px outside ($\ge$12/255; 175 at 2/255) & 97\,s & P / P / P \\
+\bottomrule
+\end{tabularx}
+\caption{Chained pathway editing results (\texttt{figure-editing}, 2026-12-17). Verdicts denote Done / Scope / Artifacts (P = pass, Part = partial). In \texttt{ED-04}, a $\sim$10\,px grey ring and brownish smudge remained where the box clipped receptor-bound insulin; \texttt{ED-04} showed 0.075\% outside change at 12/255 on saturated red edges.}
+\label{tab:ed}
+\end{table}
+
+\section{Suite 3: Methods-to-Flowchart Conversion (\texttt{FC-01}--\texttt{FC-08})}
+On 2026-12-17, eight methods paragraphs were pasted verbatim into Flowchart mode (default settings, single run, 10 credits each), emitting native editable shapes, text objects, and connectors. Median time was 15.8\,s (range 13.0--27.8\,s). Number fidelity (8/8), non-invention (8/8), and language preservation (8/8) all passed; step coverage scored 6 pass / 2 partial; branches and loops scored 3 pass / 4 partial / 1 fail. Total verdicts: 33 pass, 6 partial, 1 fail.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabularx}{\textwidth}{lrXccccc}
+\toprule
+Case & Time & Domain / Primary Observation & Cov & Str & Num & Inv & Lng \\
+\midrule
+\texttt{FC-01} & 17.9\,s & CONSORT trial (18 shapes, 18 text, 13 connectors) & P & P & P & P & P \\
+\texttt{FC-02} & 13.3\,s & PRISMA review (exclusions inside main boxes) & P & Part & P & P & P \\
+\texttt{FC-03} & 13.7\,s & Western blot (omitted dilutions marked ``Not specified'') & P & P & P & P & P \\
+\texttt{FC-04} & 13.3\,s & Cohort selection (exclusions inline, not side branches) & P & Part & P & P & P \\
+\texttt{FC-05} & 18.3\,s & scRNA-seq (omits ``Wilcoxon rank-sum'' name) & Part & P & P & P & P \\
+\texttt{FC-06} & 27.8\,s & ML pipeline (omits ImageNet; ``No'' loop misaligned) & Part & Part & P & P & P \\
+\texttt{FC-07} & 20.3\,s & Animal study (Chinese): 4 arms collapsed, LPS hits control; assays sequential & P & \textbf{F} & P & P & P \\
+\texttt{FC-08} & 13.0\,s & RNA QC loop (re-measure loop folded into 1 decision) & P & Part & P & P & P \\
+\bottomrule
+\end{tabularx}
+\caption{Case-level verdict matrix for Suite 3 (\texttt{methods-to-flowchart}, 2026-12-17). P = pass, Part = partial, F = fail.}
+\label{tab:fc}
+\end{table}
+
+\section{Suite 4: Export Quality (\texttt{EX-01})}
+On 2026-12-17, the native-object CONSORT flowchart (\texttt{FC-01}) was exported from the live product in four formats with default settings and inspected directly via image libraries and raw XML parsing (verdicts: 4 pass, 0 partial, 0 fail):
+
+\begin{itemize}
+  \item \textbf{PNG (free):} 1972 $\times$ 4151\,px, 300 DPI metadata.
+  \item \textbf{TIFF (free):} 3945 $\times$ 8303\,px, 600 DPI, RGB, no alpha channel, LZW compression.
+  \item \textbf{SVG (30 credits, 14\,KB):} 167\,mm wide; 40 \texttt{<text>} and 45 \texttt{<tspan>} elements; 0 embedded raster images; all 13 numbers preserved as live text.
+  \item \textbf{PPTX (30 credits, 15\,KB):} 48 shapes, 4 connectors, 40 editable text runs (e.g., ``Assess patients for eligibility'', ``(n = 412 patients)''), 0 pictures, no \texttt{media/} folder.
+\end{itemize}
+
+\section{Limitations and Roadmap}
+Key limitations documented in the dataset include: (i) vendor self-evaluation with non-blind team+Claude scoring and no external expert review yet; (ii) small sample sizes (3 runs/prompt for accuracy; one chained trajectory for editing; single runs on author-drafted methods text for flowcharts); (iii) generation-code execution in Suite 1 rather than the web UI (identical model, style, and rules); (iv) pixel diffs in Suite 2 measuring change magnitude rather than visual salience; (v) intentional exclusion of evidence images (blots, gels, micrographs, medical images) from generative editing; and (vi) Suite 4 testing native shapes only, without yet evaluating raster-to-SVG/PPTX redraws or rendering inside Illustrator, Inkscape, PowerPoint, and Keynote (CMYK, stroke widths, font substitution). Planned next steps include blind biological expert review, expanded subjects and cross-tool comparisons, repeated editing/flowchart runs on published articles, and vector-redraw export audits.
+
+\section{Open Artifacts}
+\begin{itemize}
+  \item Benchmark pages: \url{https://scidrawai.com/benchmark}
+  \item Dataset DOI (Zenodo): \url{https://doi.org/10.5281/zenodo.25404782}
+  \item GitHub repository: \url{https://github.com/openscifig/scifig-benchmark}
+  \item Hugging Face Dataset: \url{https://huggingface.co/datasets/openscifig/scifig-benchmark}
+  \item Free MCP server \& OpenAPI: \url{https://scidrawai.com/mcp}
+  \item Companion checker: \url{https://pypi.org/project/figlint/} and \url{https://huggingface.co/spaces/openscifig/figlint}
+\end{itemize}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

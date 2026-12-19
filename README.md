@@ -26,6 +26,7 @@ configs:
 # OpenSciFig Benchmark v1.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25404782.svg)](https://doi.org/10.5281/zenodo.25404782)
+[![Preprint DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25406516.svg)](https://doi.org/10.5281/zenodo.25406516)
 
 Structured open test cases and unedited output artifacts exported directly from the public [SciDraw AI Benchmark](https://scidrawai.com/benchmark) (maintained under **OpenSciFig**, backed by SciDraw AI at `scidrawai.com`).
 
@@ -37,6 +38,7 @@ Structured open test cases and unedited output artifacts exported directly from 
 - `data/suites.json` — Full suite metadata, evaluation dimensions, summary tables, limitations, references, and changelog.
 - `images/` — All unedited WebP output artifacts (40 image references across the 20 cases, copied verbatim from `public/images/benchmark/`).
 - `downloads/` — Exported vector/office files (`fc-01-consort.svg`, `fc-01-consort.pptx`) for direct inspection.
+- `paper/` — Preprint technical report (`OpenSciFig-Benchmark-v1.0-Technical-Report.pdf`), arXiv-ready LaTeX source (`paper.tex`, `references.bib`, `arxiv-source.tar.gz`), and deterministic PDF build script (`build-report.mjs`).
 
 ## Suite & Verdict Summary
 
@@ -77,7 +79,8 @@ print(cases[0]["case_id"], cases[0]["verdict_counts"])
 ## Links
 
 - Public benchmark pages: https://scidrawai.com/benchmark
-- Zenodo archive (DOI): https://doi.org/10.5281/zenodo.25404782
+- Technical report (Zenodo Preprint DOI): https://doi.org/10.5281/zenodo.25406516
+- Zenodo dataset archive (DOI): https://doi.org/10.5281/zenodo.25404782
 - Hugging Face Dataset: https://huggingface.co/datasets/openscifig/scifig-benchmark
 - FigLint CLI (PyPI): https://pypi.org/project/figlint/
 - FigLint Static Space: https://huggingface.co/spaces/openscifig/figlint
@@ -101,6 +104,18 @@ Note: SciDraw AI (`scidrawai.com`) is not affiliated with `sci-draw.com`, `scidr
   doi          = {10.5281/zenodo.25404782},
   url          = {https://github.com/openscifig/scifig-benchmark},
   note         = {Exported from https://scidrawai.com/benchmark (vendor-published evaluation of SciDraw AI)}
+}
+
+@techreport{openscifig_benchmark_report_2026,
+  author       = {{OpenSciFig}},
+  title        = {{OpenSciFig Benchmark v1.0: Evaluating Scientific Illustration Accuracy, Iterative Editing, Methods-to-Flowchart Conversion, and Vector Export Quality}},
+  year         = {2026},
+  institution  = {OpenSciFig},
+  type         = {Technical Report (Preprint)},
+  license      = {CC-BY-4.0},
+  doi          = {10.5281/zenodo.25406516},
+  url          = {https://doi.org/10.5281/zenodo.25406516},
+  note         = {Vendor-published evaluation of SciDraw AI (https://scidrawai.com)}
 }
 ```
 
